@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine for Pihu 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(-45deg,#ff758c,#ff7eb3,#ff4d6d,#ff99ac);
+    background-size:400% 400%;
+    animation:gradientBG 12s ease infinite;
+    transition:0.5s;
+}
+
+body.dark{
+    background:linear-gradient(-45deg,#1a001f,#330033,#4b004b,#1f0026);
+    background-size:400% 400%;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.center{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.card{
+    background:rgba(255,255,255,0.2);
+    padding:45px;
+    border-radius:30px;
+    width:520px;
+    backdrop-filter:blur(18px);
+    box-shadow:0 0 30px rgba(255,255,255,0.4);
+    transition:0.4s;
+}
+
+body.dark .card{
+    background:rgba(0,0,0,0.4);
+}
+
+.card:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 60px rgba(255,255,255,0.8);
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:54px;
+    animation:heartbeat 2s infinite;
+}
+
+@keyframes heartbeat{
+    0%,100%{transform:scale(1);}
+    25%{transform:scale(1.1);}
+    50%{transform:scale(1);}
+    75%{transform:scale(1.1);}
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin-top:15px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{transform:scale(1.1)}
+
+.yes{background:#ff004f;color:white}
+.no{background:white;color:#ff004f;position:absolute}
+
+.toggle{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:white;
+    color:black;
+}
+
+.dayPage{
+    display:none;
+    opacity:0;
+    transform:scale(0.9);
+    transition:0.6s ease;
+}
+
+.dayPage.show{
+    display:flex;
+    opacity:1;
+    transform:scale(1);
+}
+
+.particle{
+    position:absolute;
+    top:-30px;
+    font-size:20px;
+    pointer-events:none;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+.firework{
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+    0%{transform:scale(0);opacity:1;}
+    100%{transform:scale(30);opacity:0;}
+}
+
+.explosion-heart{
+    position:absolute;
+    font-size:18px;
+    pointer-events:none;
+    animation:explodeHeart 1s ease-out forwards;
+}
+
+@keyframes explodeHeart{
+    0%{transform:translate(0,0) scale(1);opacity:1;}
+    100%{transform:translate(var(--x),var(--y)) scale(0.5);opacity:0;}
+}
+
+input{
+    padding:10px;
+    border-radius:20px;
+    border:none;
+    text-align:center;
+}
+
+audio{display:none}
+</style>
+</head>
+
+<body>
+
+<button class="toggle" onclick="toggleDark()">🌙</button>
+
+<audio id="song">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div id="page1" class="center">
+  <div class="card">
+    <h1>Pihu 💖</h1>
+    <h2>Will you be my Valentine forever? 💕</h2>
+    <button class="yes" onclick="startLove()">Yes 💘</button>
+    <button class="no" id="noBtn">No 🙈</button>
+  </div>
+</div>
+
+<!-- ROSE DAY -->
+<div id="rose" class="center dayPage"><div class="card">
+<h1>🌹 Rose Day</h1>
+<p>
+You are the most beautiful rose in my life 🌹❤️<br><br>
+Just like a rose spreads its fragrance everywhere, your presence fills my world with happiness and peace 😊✨<br><br>
+Every petal reminds me of your softness, your kindness, and the way you care without even trying 💕<br><br>
+When I look at you, I see beauty beyond looks — I see a heart that loves purely and deeply 💖<br><br>
+On this Rose Day, I promise to cherish you, protect you, and love you more with each passing day 🌹♾️
+</p>
+<button onclick="nextDay()">Next ➜</button>
+</div></div>
+
+<!-- PROPOSE DAY -->
+<div id="propose" class="center dayPage"><div class="card">
+<h1>💍 Propose Day</h1>
+<p>
+Today I don’t just propose love… I propose forever 💍💖<br><br>
+I choose you in every lifetime, in every universe 🌍✨<br><br>
+You are my comfort, my safe place, my home 🏡💕<br><br>
+With you, ordinary moments become magical memories 💫<br><br>
+Will you stay by my side forever? 🥹❤️
+</p>
+<button onclick="nextDay()">Next ➜</button>
+</div></div>
+
+<!-- CHOCOLATE DAY -->
+<div id="choco" class="center dayPage"><div class="card">
+<h1>🍫 Chocolate Day</h1>
+<p>
+Life is sweeter because you are in it 🍫💕<br><br>
+Even on tough days, your thought melts my worries 🌈✨<br><br>
+Your smile is sweeter than chocolate 😘<br><br>
+I’m forever addicted to loving you ❤️🍫
+</p>
+<button onclick="nextDay()">Next ➜</button>
+</div></div>
+
+<!-- TEDDY DAY -->
+<div id="teddy" class="center dayPage"><div class="card">
+<h1>🧸 Teddy Day</h1>
+<p>
+If I could, I would wrap myself around you like the softest teddy 🧸🤗<br><br>
+Holding you close, protecting you always 💞✨<br><br>
+You are my forever hug and comfort 💕
+</p>
+<button onclick="nextDay()">Next ➜</button>
+</div></div>
+
+<!-- HUG DAY -->
+<div id="hugday" class="center dayPage"><div class="card">
+<h1>🤗 Hug Day</h1>
+<p>
+A hug from you feels like the whole world makes sense 🤗❤️<br><br>
+In your arms everything feels safe 💓✨<br><br>
+I never want to let go ♾️💕
+</p>
+<button onclick="nextDay()">Next ➜</button>
+</div></div>
+
+<!-- KISS DAY -->
+<div id="kiss" class="center dayPage"><div class="card">
+<h1>💋 Kiss Day</h1>
+<p>
+A kiss from you is a promise sealed with love 💋💖<br><br>
+It speaks louder than words 💞✨<br><br>
+I promise to always cherish you ♾️❤️
+</p>
+<button onclick="nextDay()">Next ➜</button>
+</div></div>
+
+<!-- FINAL -->
+<div id="valentine" class="center dayPage">
+<div class="card">
+<h1>💖 Happy Valentine’s Day Baby 💖</h1>
+<p id="daysCount"></p>
+<br>
+<p>
+Every single day with you is a blessing 🥹💕<br><br>
+Thank you for loving me and choosing me ❤️<br><br>
+Here’s to forever and a love that grows stronger each day ♾️💓
+</p>
+<br>
+<input type="password" id="secretInput" placeholder="Enter secret name 🔐">
+<br>
+<button onclick="checkSecret()">Unlock Secret 💌</button>
+<p id="secretMessage"></p>
+<br>
+<button onclick="restart()">Replay 💞</button>
+</div>
+</div>
+
+<script>
+function toggleDark(){document.body.classList.toggle("dark");}
+
+const noBtn=document.getElementById("noBtn");
+let noSize=1;
+noBtn.addEventListener("mouseover",()=>{
+noSize-=0.1;if(noSize<0.3) noSize=0.3;
+noBtn.style.transform=`scale(${noSize})`;
+noBtn.style.left=Math.random()*80+"vw";
+noBtn.style.top=Math.random()*80+"vh";
+});
+
+const days=["rose","propose","choco","teddy","hugday","kiss","valentine"];
+let current=0,interval;
+
+function startLove(){
+page1.style.display="none";
+showPage(days[current]);
+}
+
+function showPage(id){
+document.getElementById(id).classList.add("show");
+startParticles();
+}
+
+function nextDay(){
+document.getElementById(days[current]).classList.remove("show");
+current++;
+showPage(days[current]);
+if(days[current]==="valentine"){showDaysTogether();launchFireworks();}
+}
+
+function startParticles(){
+clearInterval(interval);
+interval=setInterval(()=>{
+const p=document.createElement("div");
+p.className="particle";
+p.style.left=Math.random()*100+"vw";
+p.style.animationDuration=(Math.random()*3+3)+"s";
+p.innerHTML=["💖","💕","💗","💓","✨","🌸"][Math.floor(Math.random()*6)];
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),6000);
+},150);
+}
+
+function launchFireworks(){
+for(let i=0;i<80;i++){
+const f=document.createElement("div");
+f.className="firework";
+f.style.background=`hsl(${Math.random()*360},100%,50%)`;
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*80+"vh";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+}
+
+const startDate=new Date("2025-06-25");
+function showDaysTogether(){
+const diff=Math.floor((new Date()-startDate)/(1000*60*60*24));
+document.getElementById("daysCount").innerHTML=
+`✨ ${diff} days of togetherness ❤️ and counting forever ♾️ ✨`;
+}
+
+function checkSecret(){
+document.getElementById("secretMessage").innerHTML=
+(document.getElementById("secretInput").value==="Bubbu")?
+"You unlocked my heart forever 💌💖":
+"Wrong secret 😜";
+}
+
+function restart(){location.reload();}
+
+document.addEventListener("click",function(e){
+if(e.target.tagName==="BUTTON"||e.target.tagName==="INPUT") return;
+createExplosion(e.clientX,e.clientY,days[current]==="valentine");
+});
+
+function createExplosion(x,y,strong){
+const count=strong?35:15;
+const spread=strong?220:120;
+for(let i=0;i<count;i++){
+const heart=document.createElement("div");
+heart.className="explosion-heart";
+heart.innerHTML=["💖","💕","💗","💓","💞","❤️"][Math.floor(Math.random()*6)];
+heart.style.left=x+"px";
+heart.style.top=y+"px";
+const angle=Math.random()*2*Math.PI;
+const radius=Math.random()*spread+40;
+heart.style.setProperty("--x",Math.cos(angle)*radius+"px");
+heart.style.setProperty("--y",Math.sin(angle)*radius+"px");
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),1000);
+}
+}
+</script>
+</body>
+</html>
